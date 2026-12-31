@@ -1,0 +1,6 @@
+Query,Page,Clicks,Impressions
+trail map,https://walk.example/map,45,300
+trail map,https://walk.example/paths,10,100
+night walk,https://walk.example/night,20,100
+new route,https://walk.example/route,4,80
+summer walk,https://walk.example/summer,3,30

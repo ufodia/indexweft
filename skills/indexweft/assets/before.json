@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "origin": "https://store.test",
+  "robots": "User-agent: *\nDisallow: /tmp/\n",
+  "sitemap": [
+    "https://store.test/",
+    "https://store.test/tr/",
+    "https://store.test/en/"
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "intent": "index",
+      "status": 200,
+      "x_robots": "",
+      "html": "<!doctype html><html lang=\"en\"><head><title>Finch stationery</title><meta name=\"description\" content=\"Finch stationery | Finch\"><link rel=\"canonical\" href=\"https://store.test/\"></head><body><h1>Finch stationery</h1><a href=\"/tr/\">TR</a><a href=\"/en/\">EN</a></body></html>",
+      "rendered": "<!doctype html><html lang=\"en\"><head><title>Finch stationery</title><meta name=\"description\" content=\"Finch stationery | Finch\"><link rel=\"canonical\" href=\"https://store.test/\"></head><body><h1>Finch stationery</h1><a href=\"/tr/\">TR</a><a href=\"/en/\">EN</a></body></html>"
+    },
+    {
+      "path": "/tr/",
+      "intent": "index",
+      "status": 200,
+      "x_robots": "noindex",
+      "html": "<!doctype html><html lang=\"tr\"><head><title>Çizgili defter</title><meta name=\"description\" content=\"Çizgili defter | Finch\"><link rel=\"canonical\" href=\"https://store.test/tr/\"><link rel=\"alternate\" hreflang=\"en\" href=\"https://store.test/en/\"><link rel=\"alternate\" hreflang=\"tr\" href=\"https://store.test/tr/\"></head><body><h1>Çizgili defter</h1><a href=\"/\">Finch</a></body></html>",
+      "rendered": "<!doctype html><html lang=\"tr\"><head><title>Çizgili defter</title><meta name=\"description\" content=\"Çizgili defter | Finch\"><link rel=\"canonical\" href=\"https://store.test/tr/\"><link rel=\"alternate\" hreflang=\"en\" href=\"https://store.test/en/\"><link rel=\"alternate\" hreflang=\"tr\" href=\"https://store.test/tr/\"></head><body><h1>Çizgili defter</h1><a href=\"/\">Finch</a></body></html>"
+    },
+    {
+      "path": "/en/",
+      "intent": "index",
+      "status": 200,
+      "x_robots": "",
+      "html": "<!doctype html><html lang=\"en\"><head><title>Lined notebook</title><meta name=\"description\" content=\"Lined notebook | Finch\"><link rel=\"canonical\" href=\"https://store.test/en/\"><link rel=\"alternate\" hreflang=\"en\" href=\"https://store.test/en/\"></head><body><h1>Lined notebook</h1><a href=\"/\">Finch</a></body></html>",
+      "rendered": "<!doctype html><html lang=\"en\"><head><title>Lined notebook</title><meta name=\"description\" content=\"Lined notebook | Finch\"><link rel=\"canonical\" href=\"https://store.test/en/\"><link rel=\"alternate\" hreflang=\"en\" href=\"https://store.test/en/\"><meta name=\"robots\" content=\"noindex\"></head><body><h1>Lined notebook</h1><a href=\"/\">Finch</a></body></html>"
+    },
+    {
+      "path": "/old/",
+      "intent": "redirect",
+      "target": "/en/",
+      "status": 301,
+      "location": "/tr/"
+    },
+    {
+      "path": "/draft/",
+      "intent": "exclude",
+      "status": 200,
+      "x_robots": "noindex",
+      "html": "<!doctype html><html lang=\"en\"><head><title>Unreleased sketch</title><meta name=\"description\" content=\"Unreleased sketch | Finch\"><link rel=\"canonical\" href=\"https://store.test/draft/\"></head><body><h1>Unreleased sketch</h1></body></html>",
+      "rendered": "<!doctype html><html lang=\"en\"><head><title>Unreleased sketch</title><meta name=\"description\" content=\"Unreleased sketch | Finch\"><link rel=\"canonical\" href=\"https://store.test/draft/\"></head><body><h1>Unreleased sketch</h1></body></html>"
+    }
+  ]
+}

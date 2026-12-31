@@ -1,0 +1,4 @@
+interface:
+  display_name: "IndexWeft"
+  short_description: "Audit indexability and explain search traffic changes"
+  default_prompt: "Use $indexweft to check which pages should appear in search and verify the fixes."

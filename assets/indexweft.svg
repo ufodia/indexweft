@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="510" viewBox="0 0 1440 510" role="img" aria-labelledby="title description" xml:lang="en">
+  <title id="title">IndexWeft</title>
+  <desc id="description">A technical SEO check for a bilingual stationery shop. The English and Turkish pages of the same lined notebook point to each other as language alternatives.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif }
+    .wordmark { font-family: Georgia, 'Times New Roman', serif; font-size: 135px; letter-spacing: -7px }
+    .path { font-family: Consolas, 'Liberation Mono', monospace; font-size: 55px; font-weight: bold; letter-spacing: -3px }
+    .trace { opacity: 0 }
+    @media (prefers-reduced-motion: no-preference) {
+      .trace { animation: travel 1.35s ease-in-out .25s }
+      .return { animation-delay: 1.5s }
+      @keyframes travel {
+        0% { stroke-dashoffset: 37; opacity: 0 }
+        20%, 80% { opacity: 1 }
+        100% { stroke-dashoffset: -520; opacity: 0 }
+      }
+    }
+  </style>
+  <defs>
+    <pattern id="ruling" width="20" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 .5H20" stroke="#163e36" stroke-opacity=".3"/>
+    </pattern>
+    <g id="cover">
+      <rect x="7" y="11" width="246" height="288" rx="13" fill="#0a2924"/>
+      <rect y="6" width="246" height="288" rx="13" fill="#fcfbf5" stroke="#163e36" stroke-width="2"/>
+      <rect width="246" height="286" rx="13" stroke="#163e36" stroke-width="2"/>
+      <path d="M11 1H27V285H11Q1 285 1 273V13Q1 1 11 1Z" fill="#163e36" fill-opacity=".13"/>
+      <path d="M27 1V285" stroke="#163e36" stroke-opacity=".35"/>
+      <path d="M14 13V275" stroke="#163e36" stroke-opacity=".62" stroke-width="2" stroke-dasharray="6 6"/>
+      <path d="M219 1V284" stroke="#163e36" stroke-width="9"/>
+      <path d="M215 1V284" stroke="#fcfbf5" stroke-opacity=".25" stroke-width="2"/>
+      <path d="M168 288H190V315L179 307L168 315Z" fill="#f2a878" stroke="#163e36" stroke-width="2"/>
+      <rect x="44" y="155" width="155" height="104" fill="url(#ruling)"/>
+    </g>
+    <path id="forward" d="M813 144V129Q813 64 878 64H990C1056 64 1028 146 1094 146H1109"/>
+    <path id="back" d="M1335 386Q1335 450 1271 450H1156C1090 450 1118 368 1052 368H1037"/>
+  </defs>
+
+  <rect width="1440" height="510" rx="28" fill="#163e36"/>
+  <g fill="none" stroke="#c9ed8c" stroke-width="5">
+    <path d="M79 120C103 120 110 86 134 86M79 132C103 132 110 98 134 98"/>
+    <path d="M79 86C103 86 110 120 134 120M79 98C103 98 110 132 134 132" stroke="#163e36" stroke-width="11"/>
+    <path d="M79 86C103 86 110 120 134 120M79 98C103 98 110 132 134 132"/>
+  </g>
+  <text x="158" y="117" font-size="23" font-weight="bold" letter-spacing="4" fill="#c9ed8c">TECHNICAL SEO</text>
+  <text x="72" y="288" class="wordmark" fill="#fcfbf5">Index<tspan fill="#c9ed8c" font-style="italic">Weft</tspan></text>
+  <text x="79" y="373" font-size="35" letter-spacing="-.8" fill="#fcfbf5">Find what keeps a page out of search.</text>
+
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#9ac1a8" stroke-width="3.5">
+      <use xlink:href="#forward"/>
+      <use xlink:href="#back"/>
+    </g>
+    <g stroke="#fcfbf5" stroke-width="8" stroke-dasharray="32 600">
+      <use class="trace" xlink:href="#forward"/>
+      <use class="trace return" xlink:href="#back"/>
+    </g>
+    <g stroke="#c9ed8c" stroke-width="6" stroke-linejoin="round">
+      <path d="M1094 130L1110 146L1094 162M1052 352L1036 368L1052 384"/>
+    </g>
+    <g fill="#c9ed8c">
+      <circle cx="813" cy="144" r="7"/>
+      <circle cx="1335" cy="386" r="7"/>
+    </g>
+  </g>
+  <g transform="translate(766 171) rotate(-6 123 143)">
+    <use xlink:href="#cover" fill="#fcfbf5"/>
+    <g fill="#163e36">
+      <text x="42" y="91" class="path">/en/</text>
+      <text x="43" y="133" font-size="22" letter-spacing="-.4">Lined notebook</text>
+    </g>
+  </g>
+  <g transform="translate(1130 44) rotate(6 123 143)" xml:lang="tr">
+    <use xlink:href="#cover" fill="#c9ed8c"/>
+    <g fill="#163e36">
+      <text x="42" y="91" class="path">/tr/</text>
+      <text x="43" y="133" font-size="22" letter-spacing="-.4">Çizgili defter</text>
+    </g>
+  </g>
+</svg>
