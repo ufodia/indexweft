@@ -5,6 +5,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+from xml.etree import ElementTree
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -12,6 +13,24 @@ SITE = Path(__file__).resolve().parents[1] / "site"
 LIVE = "https://indexweft.vercel.app"
 REPO = "https://github.com/ufodia/indexweft"
 PATHS = {"en": "/", "tr": "/tr/"}
+VERIFICATION = "google6beb3f6bb777667e.html"
+
+
+def check_discovery(request, base):
+    # Verification requires the literal filename. Do not follow a clean-URL redirect.
+    proof = request.get(f"{base}/{VERIFICATION}", max_redirects=0)
+    assert proof.status == 200, (proof.status, proof.url)
+    assert proof.body() == f"google-site-verification: {VERIFICATION}".encode("ascii")
+    sitemap = request.get(f"{base}/sitemap.xml", max_redirects=0)
+    assert sitemap.status == 200
+    entries = ElementTree.fromstring(sitemap.body()).findall("{*}url/{*}loc")
+    assert sorted(entry.text for entry in entries) == sorted(LIVE + path for path in PATHS.values())
+    if base == LIVE:
+        for path in PATHS.values():
+            for suffix in ("index", "index.html"):
+                redirect = request.get(base + path + suffix, max_redirects=0)
+                assert redirect.status in (301, 308)
+                assert redirect.headers["location"] in (path, base + path)
 
 
 class StaticFiles(SimpleHTTPRequestHandler):
@@ -147,6 +166,11 @@ if __name__ == "__main__":
     with origin(parser.parse_args().live) as base, sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="chrome")
         print("Chrome", browser.version, base, flush=True)
+        request = playwright.request.new_context()
+        try:
+            check_discovery(request, base)
+        finally:
+            request.dispose()
         for width, height, reduced in [(320, 740, True), (390, 844, False), (1280, 800, True), (1440, 960, False)]:
             for lang in PATHS:
                 mobile = width < 768

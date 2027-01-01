@@ -1,7 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/tr/index.html", "destination": "/tr/", "permanent": true },
+    { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/tr/index", "destination": "/tr/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
