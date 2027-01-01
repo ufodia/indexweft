@@ -1,5 +1,6 @@
 """Optional Chrome smoke test. Run with uv run --with playwright python tests/site_browser.py [--live]."""
 import argparse
+import json
 from contextlib import contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -26,11 +27,12 @@ def check_discovery(request, base):
     entries = ElementTree.fromstring(sitemap.body()).findall("{*}url/{*}loc")
     assert sorted(entry.text for entry in entries) == sorted(LIVE + path for path in PATHS.values())
     if base == LIVE:
-        for path in PATHS.values():
-            for suffix in ("index", "index.html"):
-                redirect = request.get(base + path + suffix, max_redirects=0)
-                assert redirect.status in (301, 308)
-                assert redirect.headers["location"] in (path, base + path)
+        for rule in json.loads((SITE / "vercel.json").read_text(encoding="utf8"))["redirects"]:
+            path = rule["destination"]
+            assert path in PATHS.values()
+            redirect = request.get(base + rule["source"], max_redirects=0)
+            assert redirect.status in (301, 308), (rule, redirect.status)
+            assert redirect.headers["location"] in (path, base + path), (rule, redirect.headers["location"])
 
 
 class StaticFiles(SimpleHTTPRequestHandler):
