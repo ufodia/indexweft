@@ -13,7 +13,7 @@ Answer the specific search question first. Use the language of the request. A Tu
 |---|---|
 | One URL, a static build, traffic loss after a release, crawl or indexing issue | Use [technical evidence](references/technical.md). For a regression, run the same sample before and after. |
 | Redirect map, domain move, localized pages, JavaScript rendering, mobile performance, Search Console inspection | Use [release checks](references/release.md). Verify an unaffected control and an intentionally excluded URL. |
-| Search Console clicks, CTR, impressions or shifting query winners | Use [search data](references/search-data.md) and the offline comparison. Check comparability before explaining a change. |
+| Search Console clicks, CTR, impressions or shifting query winners | Use [search data](references/search-data.md) and the offline comparison. When query-only exports have matching property chart totals, use `--chart-clicks` to check whether the rows and chart tell different stories. |
 | Keyword or page overlap, content plan, competitive gaps, links, AI search discovery | Use [search strategy](references/search-strategy.md). Use DemandWeft for the evidence behind buying claims and citations. |
 | Structured data, product variants, stores, locations, programmatic pages, news, media | Use [vertical checks](references/verticals.md) for the applicable entity and search feature. |
 

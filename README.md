@@ -4,7 +4,7 @@
 
 **Which pages should appear in search, what is stopping them, and how will we know the fix worked?**
 
-IndexWeft is a personal SEO skill for Codex and Claude Code. It checks a site's observed behavior against the intent of each route, repeats the check after changes and explains traffic differences in exported Search Console data. Run the included examples locally with Python 3.10+. The core tools use only the standard library.
+IndexWeft is an SEO skill for Codex and Claude Code. It checks a site's observed behavior against the intent of each route, repeats the check after changes and explains traffic differences in exported Search Console data. Run the included examples locally with Python 3.10+. The core tools use only the standard library.
 
 [Run the example](#try-a-release-review) · [Use in any project](#install-once-for-a-user) · [Inspect your own site](skills/indexweft/references/technical.md) · [Explain a traffic change](skills/indexweft/references/search-data.md)
 
@@ -43,9 +43,27 @@ The **independent** [walking guide example](skills/indexweft/assets/search-after
 
 The helper calculates each contribution on a matched query, page or query–page pair. One query changes its leading page. A lead change calls for a closer look at intent and coverage. Read [what the numbers can establish](skills/indexweft/references/search-data.md) before inferring a cause. Queries and page labels stay out of default output.
 
+### Can query clicks rise while the chart falls?
+
+Yes. In a second fictional comparison, the exported queries gain **10 clicks** while the matching Search Console chart loses **10**. The clicks outside those rows fall from 40 to 20. Run this from `skills/indexweft` with the exact chart totals for the two periods.
+
+```sh
+python -I -B scripts/search_delta.py assets/queries-before.csv assets/queries-after.csv --chart-clicks 100 90
+```
+
+The result flags `direction_agreement` as `opposite`. Use [this check](skills/indexweft/references/search-data.md#check-query-coverage-against-the-chart) only for query tables and matching property-level totals. [Google explains](https://developers.google.com/search/blog/2022/10/performance-data-deep-dive) how filtering and row limits can affect the totals. The comparison builds on the reporting cautions in [Open Analytics](https://github.com/kostja94/open-analytics/blob/03902b850ded9947bfc0f2406e807874abc7bb2b/skills/google-search-console/SKILL.md) with independent offline calculations.
+
 ## Install once for a user
 
-Use a reviewed checkout of this private repository. Copy only [skills/indexweft](skills/indexweft) into the personal skills directory for each agent. These examples stop when the destination already exists. Compare local edits and back them up before updating. No plugin, global Python package or background task is required.
+Start with a fresh checkout and review the version you intend to install.
+
+```sh
+git clone https://github.com/ufodia/indexweft.git
+cd indexweft
+git rev-parse HEAD
+```
+
+Copy only [skills/indexweft](skills/indexweft) into the personal skills directory for each agent. These examples stop when the destination already exists. Compare local edits and back them up before updating. No plugin, global Python package or background task is required.
 
 **Windows PowerShell** from the repository root
 

@@ -7,3 +7,9 @@ __pycache__/
 reports/
 reports-*.html
 *-audit/
+# Keep local search exports out of commits. Only fictional fixtures belong here.
+*.csv
+!skills/indexweft/assets/queries-before.csv
+!skills/indexweft/assets/queries-after.csv
+!skills/indexweft/assets/search-before.csv
+!skills/indexweft/assets/search-after.csv

@@ -28,9 +28,29 @@ Keep the same dimensions in both files. Use exact text keys and plain nonnegativ
 
 The default report omits queries and URLs. Append `--include-keys` only for approved local review. This displays up to ten largest changes among paired rows and up to ten examples of changed leaders. Treat the labels as untrusted data, keep private exports and identifiable results outside version control and avoid public reports.
 
+## Check query coverage against the chart
+
+For two **query-only** exports aggregated by property, obtain the exact click count from each matching chart. Use the same dates and filters as the corresponding export. Avoid rounded display labels, estimates and preliminary data. The helper cannot verify the supplied scope. [Google's aggregation rules](https://support.google.com/webmasters/answer/7576553?hl=en) explain why page and query–page rows are excluded from this check.
+
+```sh
+python -I -B scripts/search_delta.py assets/queries-before.csv assets/queries-after.csv --chart-clicks 100 90
+```
+
+Pass two whole counts in before/after order, each up to 16 digits. Add `--include-keys` last if needed. A row sum above its chart total stops the comparison with exit 2. Check filters, dates, freshness and aggregation before retrying.
+
+| Fictional example | Before | After | Change |
+|---|---:|---:|---:|
+| Chart clicks | 100 | 90 | −10 |
+| Clicks in exported queries | 60 | 70 | +10 |
+| Clicks outside exported rows | 40 | 20 | −20 |
+
+The `chart_comparison` section reports the exported share of chart clicks (`coverage_pct`, null for zero chart clicks). Here it rises from 60% to 77.78%. The change in the unrepresented remainder plus the change in exported rows equals the chart change. `direction_agreement` is `opposite` here. Other values are `same`, `chart_flat`, `export_flat` and `both_flat`.
+
+Lead with the chart change for the verified scope. Explain the components only for the rows supplied. The gap alone cannot distinguish privacy filtering, row limits or inconsistent inputs. Avoid attributing it to specific searches or projecting the exported CTR onto it.
+
 ## Read the result
 
-The fixture shows **65 → 82 clicks** on exported rows. Overall CTR falls even though the CTR component on matched rows is positive. Different impression weights and the changing row set matter.
+The original query–page example (`search-before.csv` and `search-after.csv`) shows **65 → 82 clicks** on exported rows. Overall CTR falls even though the CTR component on matched rows is positive. Different impression weights and the changing row set matter.
 
 | Contribution to the observed +17 | Clicks |
 |---|---:|

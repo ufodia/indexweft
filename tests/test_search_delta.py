@@ -14,6 +14,7 @@ SPEC = importlib.util.spec_from_file_location("search_delta", SCRIPT)
 delta = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(delta)
 SAMPLES = [SKILL / "assets" / f"search-{period}.csv" for period in ("before", "after")]
+QUERIES = [SKILL / "assets" / f"queries-{period}.csv" for period in ("before", "after")]
 
 
 def cli(*args, code=0):
@@ -25,6 +26,56 @@ def cli(*args, code=0):
 
 
 class DeltaTests(unittest.TestCase):
+    def test_chart_and_query_clicks_can_move_in_opposite_directions(self):
+        original = cli(*QUERIES)
+        self.assertEqual(original["click_delta"], 10)
+        self.assertNotIn("chart_comparison", original)
+        report = cli(*QUERIES, "--chart-clicks", "100", "90")
+        self.assertNotIn("forest", json.dumps(report))
+        chart = report.pop("chart_comparison")
+        self.assertEqual(report, original)
+        self.assertEqual(chart, {
+            "before": {"chart_clicks": 100, "unrepresented_clicks": 40, "coverage_pct": 60},
+            "after": {"chart_clicks": 90, "unrepresented_clicks": 20, "coverage_pct": 77.777778},
+            "chart_click_delta": -10, "unrepresented_click_delta": -20,
+            "direction_agreement": "opposite",
+        })
+        reverse = cli(*QUERIES[::-1], "--chart-clicks", "90", "100", "--include-keys")
+        self.assertEqual(reverse["chart_comparison"]["unrepresented_click_delta"], 20)
+        self.assertEqual(reverse["chart_comparison"]["direction_agreement"], "opposite")
+        self.assertEqual(reverse["largest_paired_changes"][0]["query"], "forest walk")
+
+    def test_coverage_zero_flat_and_matching_clicks(self):
+        with tempfile.TemporaryDirectory() as temp:
+            empty = Path(temp) / "zero.csv"
+            empty.write_text("Query,Clicks,Impressions\nforest,0,12\n", encoding="utf-8")
+            chart = cli(empty, QUERIES[0], "--chart-clicks", "0", "60")["chart_comparison"]
+            self.assertIsNone(chart["before"]["coverage_pct"])
+            self.assertEqual(chart["after"]["coverage_pct"], 100)
+            self.assertEqual(chart["direction_agreement"], "same")
+            for inputs, counts, expected in [
+                (QUERIES, ("80", "80"), "chart_flat"),
+                ((empty, empty), ("1", "0"), "export_flat"),
+                ((empty, empty), ("0", "0"), "both_flat"),
+            ]:
+                result = cli(*inputs, "--chart-clicks", *counts)["chart_comparison"]
+                self.assertEqual(result["direction_agreement"], expected)
+
+    def test_chart_requires_query_rows_and_matching_whole_counts(self):
+        for counts in [(), ("100",), ("59", "100"), ("95", "69"), ("secret", "99"),
+                       ("-3", "8"), ("80.5", "99"), ("10000000000000000", "99"),
+                       ("100", "90", "--chart-clicks", "100", "90")]:
+            with self.subTest(counts=counts):
+                result = cli(*QUERIES, "--chart-clicks", *counts, code=2)
+                self.assertEqual(set(result), {"error"})
+                self.assertNotIn("secret", str(result))
+        with tempfile.TemporaryDirectory() as temp:
+            pages = Path(temp) / "pages.csv"
+            pages.write_text("Page,Clicks,Impressions\n/forest,2,30\n", encoding="utf-8")
+            for samples in (SAMPLES, (pages, pages)):
+                error = cli(*samples, "--chart-clicks", "100", "90", code=2)
+                self.assertIn("query-only", error["error"])
+
     def test_joint_fixture_is_private_by_default(self):
         report = cli(*SAMPLES)
         self.assertNotIn("trail map", json.dumps(report))

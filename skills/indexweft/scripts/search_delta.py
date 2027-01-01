@@ -178,21 +178,59 @@ def compare(before, after, reveal=False):
     return result
 
 
+def chart_comparison(report, before, after):
+    """Reconcile property-level clicks without inferring the cause of a gap."""
+    if report["dimensions"] != ["query"]:
+        raise ValueError("chart clicks require query-only exports using property aggregation")
+    comparison = {}
+    for period, total in (("before", before), ("after", after)):
+        observed = report[period]["clicks"]
+        if observed > total:
+            raise ValueError(f"{period}: exported clicks exceed chart clicks, check dates and filters")
+        comparison[period] = {
+            "chart_clicks": total,
+            "unrepresented_clicks": total - observed,
+            "coverage_pct": float(round(Fraction(100 * observed, total), 6)) if total else None,
+        }
+    chart_delta = after - before
+    row_delta = report["click_delta"]
+    if not chart_delta:
+        direction = "chart_flat" if row_delta else "both_flat"
+    elif not row_delta:
+        direction = "export_flat"
+    else:
+        direction = "same" if chart_delta * row_delta > 0 else "opposite"
+    comparison.update(chart_click_delta=chart_delta,
+                      unrepresented_click_delta=chart_delta - row_delta,
+                      direction_agreement=direction)
+    return comparison
+
+
 def main(args):
-    reveal = args[-1:] == ["--include-keys"]
+    usage = "usage: search_delta.py BEFORE.csv AFTER.csv [--chart-clicks BEFORE AFTER] [--include-keys]"
+    paths, options = args[:2], args[2:]
+    if len(paths) != 2 or any(x.startswith("--") for x in paths):
+        raise ValueError(usage)
+    reveal = options[-1:] == ["--include-keys"]
     if reveal:
-        args = args[:-1]
-    if len(args) != 2 or any(x.startswith("--") for x in args):
-        raise ValueError("usage: search_delta.py BEFORE.csv AFTER.csv [--include-keys]")
+        options = options[:-1]
+    if options:
+        if len(options) != 3 or options[0] != "--chart-clicks":
+            raise ValueError(usage)
+        if any(not re.fullmatch("[0-9]{1,16}", s) for s in options[1:]):
+            raise ValueError("expected two plain whole chart click counts up to 16 digits each")
     inputs = []
-    for label, path in zip(("before", "after"), args):
+    for label, path in zip(("before", "after"), paths):
         try:
             inputs.append(parse(read_local(path)))
         except (OSError, csv.Error):
             raise ValueError(f"{label}: cannot read regular local CSV or invalid CSV syntax") from None
         except ValueError as exc:
             raise ValueError(f"{label}: {exc}") from None
-    return compare(*inputs, reveal=reveal)
+    report = compare(*inputs, reveal=reveal)
+    if options:
+        report["chart_comparison"] = chart_comparison(report, int(options[1]), int(options[2]))
+    return report
 
 
 if __name__ == "__main__":

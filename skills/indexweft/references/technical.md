@@ -29,7 +29,7 @@ Check exit status before reading the output. Capture includes **raw HTML**, poss
 - Accepts 1–8 explicit public HTTPS paths on one DNS name, port 443. No query, fragment, login, proxy, subresource or automatic redirect. Use conventional ASCII paths or canonical percent-encoded UTF-8. At most one page request at a time with one-second spacing.
 - Reads robots.txt first for IndexWeft access. Denial, throttling, a custom delay or unsupported input stops the capture. A 404/410 there means no file was supplied to the audit. A missing file does not prove an active prohibition. Googlebot policy is evaluated separately.
 - Accepts UTF-8 HTML up to 2 MiB and uncompressed UTF-8 plain-text robots up to 500 KiB. Redirect and 404/410 responses carry metadata only. For other responses use an authorized browser or provided evidence. Do not bypass access blocks or repeatedly retry. Respect stricter site limits.
-- On selimoglu.org run a single check at a time, without parallel agents or burst requests. Stop on access or rate errors.
+- Run one live check at a time per site. Avoid parallel agents and burst requests. Stop on access or rate errors.
 - Capture starts with `observe` intent. For a neutral capture where **every** page is confirmed to be an index candidate, use `audit.py observed.json --index-all --strict`. Mixed or already labeled samples reject this override. Otherwise in a separate local copy add individual intents and any independently gathered DOM, sitemap or inspection evidence. Keep the original for comparison. No credentials or local server URLs.
 
 ## Evidence format
