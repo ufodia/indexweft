@@ -1,38 +1,82 @@
-![IndexWeft. The English and Turkish notebook pages identify each other as language alternatives.](assets/indexweft.svg)
+[![IndexWeft. Technical SEO for Codex and Claude Code. Threads connect the English and Turkish versions of a product page.](assets/indexweft.svg)](https://indexweft.vercel.app/)
+
+<p align="center">
+  <a href="https://indexweft.vercel.app/">Website</a> ·
+  <a href="https://indexweft.vercel.app/tr/" lang="tr">Türkçe</a> ·
+  <a href="https://indexweft.vercel.app/#demo">Interactive demo</a> ·
+  <a href="#install-once-for-a-user">Install</a> ·
+  <a href="#try-a-release-review">Release review</a> ·
+  <a href="#search-console">Search Console</a> ·
+  <a href="#choose-the-right-evidence">Guides</a>
+</p>
 
 # IndexWeft
 
-**Which pages should appear in search, what is stopping them, and how will we know the fix worked?**
+**A product page and a draft both say `noindex`. Which one needs a fix?**
 
-IndexWeft is an SEO skill for Codex and Claude Code. It checks a site's observed behavior against the intent of each route, repeats the check after changes and explains traffic differences in exported Search Console data. Run the included examples locally with Python 3.10+. The core tools use only the standard library.
+IndexWeft is a technical SEO skill for **Codex** and **Claude Code**. Tell it which URLs should appear in search, redirect elsewhere or stay excluded. It checks the response and rendered page against that intent, then compares the same URLs after a fix. If a measurement disappears, the earlier finding stays unverified.
 
-[Run the example](#try-a-release-review) · [Use in any project](#install-once-for-a-user) · [Inspect your own site](skills/indexweft/references/technical.md) · [Explain a traffic change](skills/indexweft/references/search-data.md)
+For traffic changes, IndexWeft separates the effects of impressions and click-through rate (CTR) and checks whether exported query rows tell the same story as the Search Console chart.
+
+**Try it offline.** The examples below use fictional data and Python 3.10+ with the standard library. You can run them from a checkout without installing the skill or connecting a Google account.
 
 ## Try a release review
 
-A stationery shop has an English product page, a Turkish translation, a retired URL, a home page and a private draft. A release changes how the pages render. The English DOM now excludes the page, the Turkish response contains an exclusion header, and an old link points to the wrong language.
+A stationery shop lists one notebook on separate English and Turkish pages. Both return HTTP 200, yet one excludes itself after rendering and the other sends an exclusion header. An old English link also sends readers to the wrong language.
 
-From the repository root, run the paired check. Create the optional local HTML report in a new file.
+Compare the [original capture](skills/indexweft/assets/before.json) with the [recheck](skills/indexweft/assets/after.json) from the repository root.
 
 ```sh
 cd skills/indexweft
 python -I -B scripts/audit.py assets/after.json --before assets/before.json --strict
-python -I -B scripts/audit.py assets/before.json --format html --output ../../reports-before.html
-python -I -B scripts/search_delta.py assets/search-before.csv assets/search-after.csv
 ```
 
-| Question | First sample | Second sample |
-|---|---|---|
-| Can both product pages be considered independently? | `/en/` has a rendered `noindex`. `/tr/` has an X-Robots-Tag conflict. | Both restrictions removed. The two language alternatives agree. |
-| Where does the old English URL lead? | `/old/` redirects to the restricted Turkish page | A single 301 to `/en/` |
-| Does the draft stay excluded? | Yes | Yes |
-| What can be closed? | Four blockers and four items to review | Eight findings cleared across five sampled routes |
+**The recheck clears all eight findings** across five routes. The initial sample had four blockers and four items to review.
 
-**Try to make the check fail.** In a disposable copy of [after.json](skills/indexweft/assets/after.json), remove the `rendered` field on `/en/`. Repeat the paired command. The comparison marks the previous findings unverified and returns 1. Dropping measurements cannot make the release look healthier. An empty document is rejected. The checks cover the supplied sample. Google inclusion and actual production behavior require their own observations.
+| Route | Before | After |
+|---|---|---|
+| `/en/` | Rendered `noindex` and missing Turkish alternate | Restriction removed and reciprocal `hreflang` restored |
+| `/tr/` | `X-Robots-Tag: noindex` | Header cleared |
+| `/old/` | Redirects to `/tr/` | One 301 to `/en/` |
+| `/draft/` | Excluded by design | Keeps `noindex` |
+| `/` | Links to both languages | Both links intact |
+
+<details>
+<summary><strong>Inspect the report or simulate a missing measurement</strong></summary>
+
+From `skills/indexweft`, save the first sample as a local HTML report. Choose a new filename if the file already exists.
+
+```sh
+python -I -B scripts/audit.py assets/before.json --format html --output ../../reports-before.html
+```
+
+In a disposable copy of `after.json`, remove the `rendered` field from `/en/`. Repeat the paired command with the copy as the first input. The comparison marks affected findings unverified and strict mode exits with code 1. A clean local recheck alone cannot establish what is live or which URLs Google has indexed.
+
+</details>
+
+## Search Console
+
+### Can query clicks rise while the chart falls?
+
+Yes. The exported rows gain **10 clicks** (60 → 70). The chart loses **10 clicks** (100 → 90). The difference comes from the clicks outside the export, which fall by 20.
+
+![Before, 60 clicks in query rows plus 40 outside the export total 100. After, 70 plus 20 total 90.](assets/query-coverage.svg)
+
+From `skills/indexweft`, supply both chart totals in date order.
+
+```sh
+python -I -B scripts/search_delta.py assets/queries-before.csv assets/queries-after.csv --chart-clicks 100 90
+```
+
+The result flags `direction_agreement` as `opposite`. Use [the coverage check](skills/indexweft/references/search-data.md#check-query-coverage-against-the-chart) only with query tables and property-level chart totals for the same dates and filters. The gap alone cannot identify the missing queries. [Google explains how filtering and row limits affect totals.](https://developers.google.com/search/blog/2022/10/performance-data-deep-dive)
 
 ### Why did clicks rise while overall CTR fell?
 
-The **independent** [walking guide example](skills/indexweft/assets/search-after.csv) goes from 65 to 82 clicks and from 14.44% to 13.44% CTR. The exported rows explain the apparent contradiction.
+In a separate [walking guide example](skills/indexweft/assets/search-after.csv), impressions grow from 450 to 610. Clicks rise more slowly, from 65 to 82, so the overall CTR drops from 14.44% to 13.44%.
+
+```sh
+python -I -B scripts/search_delta.py assets/search-before.csv assets/search-after.csv
+```
 
 | Component | Click difference |
 |---|---:|
@@ -43,19 +87,9 @@ The **independent** [walking guide example](skills/indexweft/assets/search-after
 
 The helper calculates each contribution on a matched query, page or query–page pair. One query changes its leading page. A lead change calls for a closer look at intent and coverage. Read [what the numbers can establish](skills/indexweft/references/search-data.md) before inferring a cause. Queries and page labels stay out of default output.
 
-### Can query clicks rise while the chart falls?
-
-Yes. In a second fictional comparison, the exported queries gain **10 clicks** while the matching Search Console chart loses **10**. The clicks outside those rows fall from 40 to 20. Run this from `skills/indexweft` with the exact chart totals for the two periods.
-
-```sh
-python -I -B scripts/search_delta.py assets/queries-before.csv assets/queries-after.csv --chart-clicks 100 90
-```
-
-The result flags `direction_agreement` as `opposite`. Use [this check](skills/indexweft/references/search-data.md#check-query-coverage-against-the-chart) only for query tables and matching property-level totals. [Google explains](https://developers.google.com/search/blog/2022/10/performance-data-deep-dive) how filtering and row limits can affect the totals. The comparison builds on the reporting cautions in [Open Analytics](https://github.com/kostja94/open-analytics/blob/03902b850ded9947bfc0f2406e807874abc7bb2b/skills/google-search-console/SKILL.md) with independent offline calculations.
-
 ## Install once for a user
 
-Start with a fresh checkout and review the version you intend to install.
+Use the [agent-specific install command](https://indexweft.vercel.app/#install) if you have Node.js and `npx`. For a manual install, start with a fresh checkout and review the version you intend to copy.
 
 ```sh
 git clone https://github.com/ufodia/indexweft.git
@@ -65,7 +99,8 @@ git rev-parse HEAD
 
 Copy only [skills/indexweft](skills/indexweft) into the personal skills directory for each agent. These examples stop when the destination already exists. Compare local edits and back them up before updating. No plugin, global Python package or background task is required.
 
-**Windows PowerShell** from the repository root
+<details>
+<summary><strong>Windows PowerShell</strong> · Run from the repository root</summary>
 
 ```powershell
 $ErrorActionPreference = 'Stop'
@@ -78,7 +113,10 @@ foreach ($folder in '.agents/skills', '.claude/skills') {
 }
 ```
 
-**macOS or Linux** from the repository root
+</details>
+
+<details>
+<summary><strong>macOS or Linux</strong> · Run from the repository root</summary>
 
 ```sh
 (
@@ -95,9 +133,16 @@ foreach ($folder in '.agents/skills', '.claude/skills') {
 )
 ```
 
-In [Codex](https://developers.openai.com/codex/skills/) invoke `$indexweft`. In [Claude Code](https://code.claude.com/docs/en/skills) invoke `/indexweft`. Use this personal routing rule in `~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md` to prefer the skill across projects. Reconcile any older default for SEO and keep explicit skill calls available.
+</details>
 
-> `indexweft` as the first choice for SEO audits, search indexing, Search Console traffic changes, migrations, sitemaps, canonical URLs, hreflang, structured data and search strategy. Use it when relevant even without a named invocation. Keep explicit tool requests and use `demandweft` for marketing proof and AI citation checks.
+| Agent | Personal skill folder | Try it in a project |
+|---|---|---|
+| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/indexweft` | `$indexweft Check the product page canonicals and language links.` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/indexweft` | `/indexweft Compare the two Search Console exports in this folder.` |
+
+To prefer IndexWeft across projects, adapt this optional routing rule in `~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md`. Reconcile any older SEO default and keep explicit skill calls available.
+
+> Prefer `indexweft` for SEO audits, indexing, Search Console traffic changes, migrations, sitemaps, canonical URLs, hreflang, structured data and search strategy. Respect explicit tool requests. Use `demandweft` for marketing proof and AI citation checks when available.
 
 **Example requests**
 
@@ -119,7 +164,7 @@ The audit and traffic comparison work offline. The optional `capture.py` reads r
 
 ## Design and verification
 
-Reviewed [AgriciDaniel/claude-seo v3.0.1](https://github.com/AgriciDaniel/claude-seo/tree/63e1a5905c709e2149f0143d6c29b67892baa140) as a reference. Its specialized agents and data integrations remain available separately. IndexWeft is an independent implementation. Its focus is explicit route intent, conservative rechecks and transparent arithmetic on local exports. No upstream code, prompts or dependencies are bundled.
+IndexWeft is an independent implementation. The design references [AgriciDaniel/claude-seo v3.0.1](https://github.com/AgriciDaniel/claude-seo/tree/63e1a5905c709e2149f0143d6c29b67892baa140) and the Search Console reporting cautions in [Open Analytics](https://github.com/kostja94/open-analytics/blob/03902b850ded9947bfc0f2406e807874abc7bb2b/skills/google-search-console/SKILL.md). No upstream code, prompts or dependencies are bundled.
 
 Run these commands from the repository root. Browser verification is optional and requires an existing Playwright Python installation and Chrome. The browser test uses local files with networking disabled.
 
@@ -129,3 +174,17 @@ python -I -B tests/browser.py
 ```
 
 The audit exits 0 when a report is produced. With `--strict` it returns 1 for blockers, unresolved previous blockers or lost or changed comparison coverage. Input errors return 2. Review unknowns even when the command succeeds.
+
+### Preview the website
+
+The [static site](site/) is ready to serve from a checkout. Run this from the repository root and open `http://127.0.0.1:8080/` for English or `http://127.0.0.1:8080/tr/` for Turkish.
+
+```sh
+python -m http.server 8080 --bind 127.0.0.1 --directory site
+```
+
+After editing the bilingual template in `tools/page.html`, regenerate both pages with `python -B tools/build_site.py`. Run `python -B tools/build_site.py --check` to verify the generated files against the template and demo samples.
+
+With Chrome and Playwright for Python installed, run `python -B tools/share.py` to render the two social preview cards and `python -B tests/site_browser.py` to exercise both languages, screen sizes, keyboard controls, motion preferences and clipboard fallback. The site uses a local [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope) subset under the [SIL Open Font License](site/fonts/OFL.txt).
+
+For an approved production update, export only the committed `site/` tree from the verified main revision into a clean directory. Link that directory to the existing `indexweft` project with `vercel link --project indexweft` in the correct team. The site is static and needs no build step. Deploy from that directory with `vercel deploy --prod` and run `python -B tests/site_browser.py --live` from the checkout to check the canonical site.

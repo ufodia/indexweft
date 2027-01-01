@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Why total clicks fell while exported query clicks rose</title>
+  <desc id="desc">In this fictional example, 60 clicks in query rows plus 40 outside the export give 100 total clicks. In the next period 70 plus 20 give 90. The chart loses ten clicks even though exported clicks rise by ten.</desc>
+  <style>
+    text {font: 40px "Helvetica Neue", Arial, "Liberation Sans", sans-serif; letter-spacing: -.9px; fill: #edf2ee}
+    .value {font: bold 43px Consolas, "Liberation Mono", monospace; text-anchor: middle; letter-spacing: -2px; fill: #101911}
+    .total {font: bold 52px Consolas, "Liberation Mono", monospace; text-anchor: end; letter-spacing: -2px}
+    @media (prefers-reduced-motion: no-preference) {
+      .gain {animation: more 1.7s ease-in-out .4s}
+      .loss {animation: less 1.7s ease-in-out .4s}
+      @keyframes more {
+        from {transform: translateX(-80px); opacity: 0}
+        20%, 82% {opacity: 1}
+        to {transform: translateX(0); opacity: 0}
+      }
+      @keyframes less {
+        from {transform: translateX(80px); opacity: 0}
+        20%, 82% {opacity: 1}
+        to {transform: translateX(0); opacity: 0}
+      }
+    }
+  </style>
+  <defs>
+    <pattern id="dash" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#88ccb6"/>
+      <path d="M-2 2 2-2M-2 16 16-2M12 16 16 12" stroke="#3e846f" stroke-width="3.5" opacity=".45"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="440" fill="#090b0c"/>
+  <rect x="64" y="59" width="30" height="30" fill="#c3fa68"/>
+  <text x="111" y="85">Exported clicks</text>
+  <rect x="530" y="59" width="30" height="30" fill="url(#dash)"/>
+  <text x="578" y="85">Other clicks</text>
+  <text x="1214" y="85" text-anchor="end">Chart total</text>
+  <path d="M64 128H1216" stroke="#3e4842" stroke-width="2"/>
+  <path d="M230 150V393M390 150V393M550 150V393M710 150V393M870 150V393M1030 150V393" stroke="#46564c" stroke-width="2" stroke-dasharray="3 6"/>
+  <text x="64" y="224">Before</text>
+  <rect x="230" y="171" width="480" height="80" fill="#c3fa68"/>
+  <rect x="710" y="171" width="320" height="80" fill="url(#dash)"/>
+  <text class="value" x="470" y="225">60</text>
+  <text class="value" x="870" y="225">40</text>
+  <text class="total" x="1214" y="228">100</text>
+  <text x="64" y="344">After</text>
+  <rect x="230" y="291" width="560" height="80" fill="#c3fa68"/>
+  <rect x="790" y="291" width="160" height="80" fill="url(#dash)"/>
+  <text class="value" x="510" y="345">70</text>
+  <text class="value" x="870" y="345">20</text>
+  <text class="total" x="1214" y="348">90</text>
+  <path d="M959 331H1030" stroke="#bbc5be" stroke-width="3" stroke-dasharray="4 7"/>
+  <path d="M1030 314V348" stroke="#bbc5be" stroke-width="3"/>
+  <g fill="none" stroke-width="4">
+    <path class="gain" d="M774 277l16 14v80l-16 14" stroke="#fff" opacity="0"/>
+    <path class="loss" d="M966 277l-16 14v80l16 14" stroke="#fff" opacity="0"/>
+  </g>
+</svg>

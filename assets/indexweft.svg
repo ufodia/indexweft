@@ -1,80 +1,159 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="510" viewBox="0 0 1440 510" role="img" aria-labelledby="title description" xml:lang="en">
-  <title id="title">IndexWeft</title>
-  <desc id="description">A technical SEO check for a bilingual stationery shop. The English and Turkish pages of the same lined notebook point to each other as language alternatives.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="454" viewBox="0 0 1280 454" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">IndexWeft · Technical SEO for Codex and Claude Code</title>
+  <desc id="desc">Fine threads cross between English and Turkish product pages, tracing their reciprocal language links.</desc>
   <style>
-    text { font-family: Arial, Helvetica, sans-serif }
-    .wordmark { font-family: Georgia, 'Times New Roman', serif; font-size: 135px; letter-spacing: -7px }
-    .path { font-family: Consolas, 'Liberation Mono', monospace; font-size: 55px; font-weight: bold; letter-spacing: -3px }
-    .trace { opacity: 0 }
+    text {font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif}
+    .mono {font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace}
+    .pulse, .ping {opacity: 0}
     @media (prefers-reduced-motion: no-preference) {
-      .trace { animation: travel 1.35s ease-in-out .25s }
-      .return { animation-delay: 1.5s }
-      @keyframes travel {
-        0% { stroke-dashoffset: 37; opacity: 0 }
-        20%, 80% { opacity: 1 }
-        100% { stroke-dashoffset: -520; opacity: 0 }
+      .pulse {animation: trace 2.75s ease-in-out .12s}
+      .p1 {animation-delay: .53s}
+      .ping {animation: ping 1.12s ease-out 1.08s}
+      .next {animation-delay: 1.85s}
+      @keyframes trace {
+        0% {stroke-dashoffset: -17; opacity: 0}
+        30% {opacity: .95}
+        90% {opacity: .9}
+        100% {stroke-dashoffset: -101; opacity: 0}
+      }
+      @keyframes ping {
+        0% {r: 7px; opacity: .86}
+        100% {r: 50px; opacity: 0}
       }
     }
   </style>
   <defs>
-    <pattern id="ruling" width="20" height="18" patternUnits="userSpaceOnUse">
-      <path d="M0 .5H20" stroke="#163e36" stroke-opacity=".3"/>
+    <radialGradient id="glow" cx=".78" cy=".51" r=".52">
+      <stop stop-color="#152c23"/>
+      <stop offset="1" stop-color="#090b0c"/>
+    </radialGradient>
+    <linearGradient id="lime" gradientUnits="userSpaceOnUse" x1="450" y1="225" x2="1300" y2="225">
+      <stop stop-color="#829f60" stop-opacity="0"/>
+      <stop offset=".21" stop-color="#819f57" stop-opacity=".48"/>
+      <stop offset=".46" stop-color="#d6ff85"/>
+      <stop offset=".65" stop-color="#c3fa68"/>
+      <stop offset=".9" stop-color="#7faa4d"/>
+      <stop offset="1" stop-color="#e3ff92"/>
+    </linearGradient>
+    <linearGradient id="sea" gradientUnits="userSpaceOnUse" x1="475" y1="160" x2="1300" y2="160">
+      <stop stop-color="#80d9b5" stop-opacity="0"/>
+      <stop offset=".24" stop-color="#68ac93" stop-opacity=".48"/>
+      <stop offset=".46" stop-color="#83d5bc"/>
+      <stop offset=".7" stop-color="#488a73"/>
+      <stop offset="1" stop-color="#90e8c7"/>
+    </linearGradient>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="24" height="24">
+      <circle cx="12" cy="12" r="1.2" fill="#a1bfa8" opacity=".22"/>
     </pattern>
-    <g id="cover">
-      <rect x="7" y="11" width="246" height="288" rx="13" fill="#0a2924"/>
-      <rect y="6" width="246" height="288" rx="13" fill="#fcfbf5" stroke="#163e36" stroke-width="2"/>
-      <rect width="246" height="286" rx="13" stroke="#163e36" stroke-width="2"/>
-      <path d="M11 1H27V285H11Q1 285 1 273V13Q1 1 11 1Z" fill="#163e36" fill-opacity=".13"/>
-      <path d="M27 1V285" stroke="#163e36" stroke-opacity=".35"/>
-      <path d="M14 13V275" stroke="#163e36" stroke-opacity=".62" stroke-width="2" stroke-dasharray="6 6"/>
-      <path d="M219 1V284" stroke="#163e36" stroke-width="9"/>
-      <path d="M215 1V284" stroke="#fcfbf5" stroke-opacity=".25" stroke-width="2"/>
-      <path d="M168 288H190V315L179 307L168 315Z" fill="#f2a878" stroke="#163e36" stroke-width="2"/>
-      <rect x="44" y="155" width="155" height="104" fill="url(#ruling)"/>
-    </g>
-    <path id="forward" d="M813 144V129Q813 64 878 64H990C1056 64 1028 146 1094 146H1109"/>
-    <path id="back" d="M1335 386Q1335 450 1271 450H1156C1090 450 1118 368 1052 368H1037"/>
   </defs>
-
-  <rect width="1440" height="510" rx="28" fill="#163e36"/>
-  <g fill="none" stroke="#c9ed8c" stroke-width="5">
-    <path d="M79 120C103 120 110 86 134 86M79 132C103 132 110 98 134 98"/>
-    <path d="M79 86C103 86 110 120 134 120M79 98C103 98 110 132 134 132" stroke="#163e36" stroke-width="11"/>
-    <path d="M79 86C103 86 110 120 134 120M79 98C103 98 110 132 134 132"/>
+  <rect width="1280" height="454" fill="url(#glow)"/>
+  <rect x="664" width="616" height="454" fill="url(#dots)"/>
+  <g fill="none" stroke="url(#sea)" stroke-width="1.45">
+    <path opacity="0.95" d="M460 428 C708 540 733 2 913 75 C1068 138 1052 474 1330 285"/>
+    <path opacity="0.93" d="M456 426 C707 534 734 13 912 79 C1066 136 1053 467 1331 277"/>
+    <path opacity="0.91" d="M453 423 C707 528 735 25 911 84 C1064 133 1054 461 1331 270"/>
+    <path opacity="0.89" d="M449 421 C706 521 736 36 911 88 C1063 131 1055 454 1332 262"/>
+    <path opacity="0.87" d="M445 419 C706 515 737 47 910 92 C1061 129 1056 447 1332 255"/>
+    <path opacity="0.85" d="M442 416 C705 509 738 58 909 97 C1059 126 1057 441 1333 247"/>
+    <path opacity="0.82" d="M438 414 C705 503 739 70 908 101 C1057 124 1058 434 1334 239"/>
+    <path opacity="0.80" d="M435 411 C704 497 740 81 907 105 C1055 122 1059 427 1334 232"/>
+    <path opacity="0.78" d="M431 409 C704 490 741 92 907 110 C1053 120 1060 421 1335 224"/>
+    <path opacity="0.76" d="M427 407 C703 484 742 103 906 114 C1052 117 1061 414 1335 217"/>
+    <path opacity="0.74" d="M424 404 C703 478 743 115 905 118 C1050 115 1062 407 1336 209"/>
+    <path opacity="0.72" d="M420 402 C702 472 744 126 904 123 C1048 113 1063 401 1337 201"/>
+    <path opacity="0.70" d="M416 400 C702 465 745 137 904 127 C1046 110 1064 394 1337 194"/>
+    <path opacity="0.68" d="M413 397 C701 459 746 149 903 131 C1044 108 1065 387 1338 186"/>
+    <path opacity="0.66" d="M409 395 C701 453 747 160 902 136 C1043 106 1066 381 1338 179"/>
+    <path opacity="0.64" d="M405 393 C700 447 748 171 901 140 C1041 103 1067 374 1339 171"/>
+    <path opacity="0.62" d="M402 390 C700 441 749 182 900 144 C1039 101 1068 367 1340 163"/>
+    <path opacity="0.59" d="M398 388 C699 434 750 194 900 149 C1037 99 1069 361 1340 156"/>
+    <path opacity="0.57" d="M395 385 C699 428 751 205 899 153 C1035 97 1070 354 1341 148"/>
+    <path opacity="0.55" d="M391 383 C698 422 752 216 898 157 C1033 94 1071 347 1342 140"/>
+    <path opacity="0.53" d="M387 381 C698 416 753 227 897 162 C1032 92 1072 341 1342 133"/>
+    <path opacity="0.51" d="M384 378 C697 410 754 239 896 166 C1030 90 1073 334 1343 125"/>
+    <path opacity="0.49" d="M380 376 C697 403 755 250 896 170 C1028 87 1074 327 1343 118"/>
+    <path opacity="0.47" d="M376 374 C696 397 756 261 895 175 C1026 85 1075 321 1344 110"/>
+    <path opacity="0.45" d="M373 371 C696 391 757 273 894 179 C1024 83 1076 314 1345 102"/>
+    <path opacity="0.43" d="M369 369 C695 385 758 284 893 183 C1023 80 1077 307 1345 95"/>
+    <path opacity="0.41" d="M365 367 C695 378 759 295 893 188 C1021 78 1078 301 1346 87"/>
+    <path opacity="0.39" d="M362 364 C694 372 760 306 892 192 C1019 76 1079 294 1346 80"/>
+    <path opacity="0.36" d="M358 362 C694 366 761 318 891 196 C1017 74 1080 287 1347 72"/>
+    <path opacity="0.34" d="M355 359 C693 360 762 329 890 201 C1015 71 1081 281 1348 64"/>
+    <path opacity="0.32" d="M351 357 C693 354 763 340 889 205 C1013 69 1082 274 1348 57"/>
+    <path opacity="0.30" d="M347 355 C692 347 764 351 889 209 C1012 67 1083 267 1349 49"/>
+    <path opacity="0.28" d="M344 352 C692 341 765 363 888 214 C1010 64 1084 261 1349 42"/>
+    <path opacity="0.26" d="M340 350 C691 335 766 374 887 218 C1008 62 1085 254 1350 34"/>
   </g>
-  <text x="158" y="117" font-size="23" font-weight="bold" letter-spacing="4" fill="#c9ed8c">TECHNICAL SEO</text>
-  <text x="72" y="288" class="wordmark" fill="#fcfbf5">Index<tspan fill="#c9ed8c" font-style="italic">Weft</tspan></text>
-  <text x="79" y="373" font-size="35" letter-spacing="-.8" fill="#fcfbf5">Find what keeps a page out of search.</text>
-
-  <g fill="none" stroke-linecap="round">
-    <g stroke="#9ac1a8" stroke-width="3.5">
-      <use xlink:href="#forward"/>
-      <use xlink:href="#back"/>
-    </g>
-    <g stroke="#fcfbf5" stroke-width="8" stroke-dasharray="32 600">
-      <use class="trace" xlink:href="#forward"/>
-      <use class="trace return" xlink:href="#back"/>
-    </g>
-    <g stroke="#c9ed8c" stroke-width="6" stroke-linejoin="round">
-      <path d="M1094 130L1110 146L1094 162M1052 352L1036 368L1052 384"/>
-    </g>
-    <g fill="#c9ed8c">
-      <circle cx="813" cy="144" r="7"/>
-      <circle cx="1335" cy="386" r="7"/>
-    </g>
+  <g fill="none" stroke="#e7ffb3" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="5 105">
+    <path class="pulse p0" pathLength="100" d="M453 423 C707 528 735 25 911 84 C1064 133 1054 461 1331 270"/>
+    <path class="pulse p1" pathLength="100" d="M424 404 C703 478 743 115 905 118 C1050 115 1062 407 1336 209"/>
   </g>
-  <g transform="translate(766 171) rotate(-6 123 143)">
-    <use xlink:href="#cover" fill="#fcfbf5"/>
-    <g fill="#163e36">
-      <text x="42" y="91" class="path">/en/</text>
-      <text x="43" y="133" font-size="22" letter-spacing="-.4">Lined notebook</text>
-    </g>
+  <g fill="none" stroke="url(#lime)" stroke-width="1.55">
+    <path opacity="0.95" d="M465 509 C831 507 698 128 914 209 C1063 263 1102 439 1330 -18"/>
+    <path opacity="0.94" d="M462 508 C829 506 699 136 915 207 C1063 255 1102 438 1330 -15"/>
+    <path opacity="0.93" d="M458 506 C827 504 700 144 915 204 C1062 247 1102 436 1330 -12"/>
+    <path opacity="0.92" d="M455 505 C825 503 701 151 916 202 C1062 239 1103 435 1330 -9"/>
+    <path opacity="0.91" d="M452 504 C824 502 702 159 916 200 C1061 230 1103 433 1330 -6"/>
+    <path opacity="0.90" d="M448 503 C822 501 703 167 917 197 C1061 222 1103 432 1330 -3"/>
+    <path opacity="0.89" d="M445 501 C820 499 704 175 917 195 C1060 214 1103 430 1330 0"/>
+    <path opacity="0.88" d="M441 500 C818 498 704 183 918 192 C1060 206 1103 429 1330 3"/>
+    <path opacity="0.87" d="M438 499 C816 497 705 191 918 190 C1059 198 1104 428 1330 6"/>
+    <path opacity="0.86" d="M435 498 C814 496 706 198 919 188 C1059 190 1104 426 1330 9"/>
+    <path opacity="0.84" d="M431 496 C813 494 707 206 919 185 C1058 182 1104 425 1330 12"/>
+    <path opacity="0.83" d="M428 495 C811 493 708 214 920 183 C1058 173 1104 423 1330 15"/>
+    <path opacity="0.82" d="M425 494 C809 492 709 222 920 180 C1057 165 1104 422 1330 18"/>
+    <path opacity="0.81" d="M421 492 C807 490 710 230 921 178 C1057 157 1105 420 1330 21"/>
+    <path opacity="0.80" d="M418 491 C805 489 711 238 921 176 C1056 149 1105 419 1330 24"/>
+    <path opacity="0.79" d="M414 490 C803 488 712 245 922 173 C1056 141 1105 418 1330 27"/>
+    <path opacity="0.78" d="M411 489 C801 487 713 253 922 171 C1055 133 1105 416 1330 30"/>
+    <path opacity="0.77" d="M408 487 C800 485 714 261 923 169 C1055 124 1105 415 1330 33"/>
+    <path opacity="0.76" d="M404 486 C798 484 715 269 923 166 C1054 116 1106 413 1330 36"/>
+    <path opacity="0.75" d="M401 485 C796 483 716 277 924 164 C1054 108 1106 412 1330 39"/>
+    <path opacity="0.74" d="M398 484 C794 482 717 285 925 162 C1053 100 1106 411 1330 43"/>
+    <path opacity="0.73" d="M394 482 C792 480 717 292 925 159 C1053 92 1106 409 1330 46"/>
+    <path opacity="0.72" d="M391 481 C790 479 718 300 926 157 C1052 84 1106 408 1330 49"/>
+    <path opacity="0.71" d="M387 480 C788 478 719 308 926 154 C1052 76 1107 406 1330 52"/>
+    <path opacity="0.70" d="M384 478 C787 476 720 316 927 152 C1051 67 1107 405 1330 55"/>
+    <path opacity="0.69" d="M381 477 C785 475 721 324 927 150 C1051 59 1107 403 1330 58"/>
+    <path opacity="0.68" d="M377 476 C783 474 722 331 928 147 C1050 51 1107 402 1330 61"/>
+    <path opacity="0.67" d="M374 475 C781 473 723 339 928 145 C1050 43 1107 401 1330 64"/>
+    <path opacity="0.66" d="M371 473 C779 471 724 347 929 143 C1049 35 1108 399 1330 67"/>
+    <path opacity="0.65" d="M367 472 C777 470 725 355 929 140 C1049 27 1108 398 1330 70"/>
+    <path opacity="0.64" d="M364 471 C776 469 726 363 930 138 C1048 19 1108 396 1330 73"/>
+    <path opacity="0.62" d="M360 469 C774 467 727 371 930 135 C1048 10 1108 395 1330 76"/>
+    <path opacity="0.61" d="M357 468 C772 466 728 378 931 133 C1047 2 1108 393 1330 79"/>
+    <path opacity="0.60" d="M354 467 C770 465 729 386 931 131 C1047 -6 1109 392 1330 82"/>
+    <path opacity="0.59" d="M350 466 C768 464 729 394 932 128 C1046 -14 1109 391 1330 85"/>
+    <path opacity="0.58" d="M347 464 C766 462 730 402 932 126 C1046 -22 1109 389 1330 88"/>
+    <path opacity="0.57" d="M344 463 C764 461 731 410 933 124 C1045 -30 1109 388 1330 91"/>
+    <path opacity="0.56" d="M340 462 C763 460 732 418 933 121 C1045 -39 1109 386 1330 94"/>
+    <path opacity="0.55" d="M337 461 C761 459 733 425 934 119 C1044 -47 1110 385 1330 97"/>
+    <path opacity="0.54" d="M333 459 C759 457 734 433 934 116 C1044 -55 1110 383 1330 100"/>
+    <path opacity="0.53" d="M330 458 C757 456 735 441 935 114 C1043 -63 1110 382 1330 103"/>
   </g>
-  <g transform="translate(1130 44) rotate(6 123 143)" xml:lang="tr">
-    <use xlink:href="#cover" fill="#c9ed8c"/>
-    <g fill="#163e36">
-      <text x="42" y="91" class="path">/tr/</text>
-      <text x="43" y="133" font-size="22" letter-spacing="-.4">Çizgili defter</text>
-    </g>
+  <g fill="none" stroke="#e7ffb3" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="5 105">
+    <path class="pulse p0" pathLength="100" d="M462 508 C829 506 699 136 915 207 C1063 255 1102 438 1330 -15"/>
+    <path class="pulse p1" pathLength="100" d="M414 490 C803 488 712 245 922 173 C1056 141 1105 418 1330 27"/>
   </g>
+  <g stroke="#c3fa68" stroke-width="2" fill="#090b0c">
+    <path d="M812 221V77H724 M1092 269V390H1176" stroke-dasharray="3 6" fill="none" opacity=".82"/>
+    <circle class="ping" cx="812" cy="221" r="7" fill="none"/>
+    <circle class="ping next" cx="1092" cy="269" r="7" fill="none"/>
+    <circle cx="812" cy="221" r="13"/>
+    <circle cx="1092" cy="269" r="13"/>
+  </g>
+  <g fill="#c3fa68">
+    <circle cx="812" cy="221" r="5"/>
+    <circle cx="1092" cy="269" r="5"/>
+    <text x="677" y="67" class="mono" font-size="28">/en/</text>
+    <text x="1138" y="380" class="mono" font-size="28">/tr/</text>
+    <g transform="translate(70 63) scale(1.36)">
+      <path d="M2 11 21 2l17 8-19 9z"/>
+      <path d="m2 20 6.5-3.1L19 22l12.5-6 6.5 3-19 9z"/>
+      <path d="m2 29 6.5-3.1L19 31l12.5-6 6.5 3-19 9z"/>
+    </g>
+    <text x="144" y="100" font-size="29" class="mono" letter-spacing="3">TECHNICAL SEO</text>
+  </g>
+  <text x="63" y="254" fill="#f7f8f6" font-weight="bold" font-size="139" letter-spacing="-7.7">IndexWeft</text>
+  <text x="73" y="333" font-size="39" letter-spacing="-.9" fill="#c6cdc8">For Codex and Claude Code</text>
 </svg>

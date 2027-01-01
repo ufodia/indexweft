@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IndexWeft — Technical SEO skill for Codex and Claude Code</title>
+<meta name="description" content="Audit indexing, verify redirects and hreflang, then explain Search Console traffic changes with IndexWeft. Try the interactive examples and install the skill locally.">
+<meta name="theme-color" content="#090b0c">
+<link rel="canonical" href="https://indexweft.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://indexweft.vercel.app/">
+<link rel="alternate" hreflang="tr" href="https://indexweft.vercel.app/tr/">
+<link rel="alternate" hreflang="x-default" href="https://indexweft.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IndexWeft">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="IndexWeft — See what search engines miss.">
+<meta property="og:description" content="Check indexability before and after a release. See how search traffic changed.">
+<meta property="og:url" content="https://indexweft.vercel.app/">
+<meta property="og:image" content="https://indexweft.vercel.app/share-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IndexWeft technical SEO skill for Codex and Claude Code">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/weave.js"></script>
+<script defer src="/site.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+ <symbol id="away" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.79-.25.79-.56v-2.18c-3.25.72-3.93-1.37-3.93-1.37-.51-1.36-1.29-1.72-1.29-1.72-1.06-.71.08-.69.08-.69 1.16.08 1.78 1.19 1.78 1.19 1.04 1.77 2.71 1.26 3.38.96a2.52 2.52 0 0 1 .74-1.55c-2.58-.29-5.3-1.28-5.3-5.73 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.18a11.17 11.17 0 0 1 5.83 0c2.23-1.49 3.2-1.18 3.2-1.18.64 1.6.24 2.78.12 3.08a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.15v3.22c0 .31.21.67.81.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+ <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 5 6.5 7L4 19m9-1h7"/></symbol>
+ <symbol id="sheets" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5q0-2 2-2h9"/></symbol>
+ <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z"/></symbol>
+ <symbol id="navbars" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+ <a class="brand" href="#top"><img src="/mark.svg" width="34" height="34" alt="">IndexWeft</a>
+ <nav id="navigation" aria-label="Main">
+  <a href="#demo">Demo</a><a href="#method">How it works</a><a href="#install">Install</a>
+  <a href="https://github.com/ufodia/indexweft#readme">Docs <svg><use href="#away"/></svg></a>
+ </nav>
+ <div class="actions">
+  <a class="language" lang="tr" aria-label="Türkçe" href="/tr/"><svg><use href="#globe"/></svg>TR</a>
+  <a class="git" href="https://github.com/ufodia/indexweft" aria-label="GitHub"><svg><use href="#github"/></svg><span>GitHub</span></a>
+  <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg><use href="#navbars"/></svg></button>
+ </div>
+</div></header>
+<main id="content">
+ <section class="hero" aria-labelledby="title">
+  <div class="wrap stage">
+   <div class="intro">
+    <div class="eyebrow"><i></i>Technical SEO skill</div>
+    <h1 id="title">See what search<br>engines <em>miss.</em></h1>
+    <p>IndexWeft finds indexing blockers, verifies your fixes, and explains changes in Search Console traffic.</p>
+    <div class="buttons">
+     <a class="button primary" href="#install"><svg><use href="#terminal"/></svg>Install IndexWeft</a>
+     <a class="button secondary" href="#demo"><svg><use href="#play"/></svg>Try the demo</a>
+    </div>
+    <div class="platforms"><span>Works with</span>
+     <b><svg viewBox="0 0 24 24"><path d="m4.7 17.3 4.7-1.2 2.6 2.1 5.9-.7 2.6-3-.4-3.4.1-3.8-3.9-3-5.6-.4L6.2 6 4 9.8l.3 3.4-.9 2.8Z" stroke-width="1.8"/><path d="m8.5 9 2.4 2.1-2.2 2.4m4 0h3"/></svg>Codex</b>
+     <b><svg viewBox="0 0 24 24" class="claude"><path d="M12 1v22M1 12h22M6.5 2.5l11 19m-15-15 19 11M6.5 21.5l11-19m-15 15 19-11" stroke-width="2.4"/></svg>Claude Code</b>
+    </div>
+   </div>
+   <div class="art">
+    <canvas id="weave" aria-hidden="true"></canvas>
+    <div class="art-tools"><span aria-hidden="true">Index signals</span><button hidden id="motion" aria-label="Pause animation"><svg><use href="#pause"/></svg></button></div>
+   </div>
+  </div>
+ </section>
+ <section id="demo" class="wrap block" aria-labelledby="demo-title">
+  <div class="section-head"><div><div class="eyebrow"><i></i>Interactive demo</div>
+  <h2 id="demo-title">Explore a sample audit.</h2></div>
+  <div class="choices" data-control="mode" role="group" aria-label="Example">
+   <button aria-pressed="true" aria-controls="release" data-mode="release">Indexing</button>
+   <button aria-pressed="false" aria-controls="traffic" data-mode="traffic">Search traffic</button>
+  </div></div>
+  <div id="release" class="panel">
+   <div class="panel-top"><div class="context"><svg><use href="#globe"/></svg>store.test <span>5 URLs · Fictional shop</span></div>
+    <div class="choices" data-control="snapshot" role="group" aria-label="Release comparison">
+     <button data-view="before" aria-pressed="true">Before</button><button data-view="after" aria-pressed="false">After fixes</button>
+    </div>
+   </div>
+   <div class="results">
+    <div class="report">
+     <strong class="value" id="issues">8</strong>
+     <div class="snapshots">
+      <div class="prior"><h3>Findings on 3 pages</h3>
+       <p>4 blockers and 4 items to review. Select a URL to see the evidence.</p></div>
+      <div class="fixed"><h3>All 8 findings cleared</h3>
+       <p>The sample passed the recheck. Confirm indexing separately in Search Console.</p></div>
+     </div>
+     <button class="inline" id="compare">Show fixes <svg><use href="#arrow"/></svg></button>
+    </div>
+    <div class="routes" id="routes"><details name="route" open><summary><code>/en/</code><span class="original flag">noindex</span><span class="revised">Eligible</span><svg><use href="#plus"/></svg></summary><p class="original">JavaScript adds noindex to the rendered English page. The sitemap still lists it.</p><p class="revised">The source and rendered page agree. The English page links back to its Turkish alternative.</p></details>
+<details name="route"><summary><code>/tr/</code><span class="original flag">X-Robots-Tag</span><span class="revised">Eligible</span><svg><use href="#plus"/></svg></summary><p class="original">The HTTP header says noindex. The sitemap includes this URL and the language links need review.</p><p class="revised">The exclusion header is gone. Both language versions link to each other.</p></details>
+<details name="route"><summary><code>/old/</code><span class="original flag">301 → /tr/</span><span class="revised">301 → /en/</span><svg><use href="#plus"/></svg></summary><p class="original">The retired English address points to a restricted Turkish page. Its planned destination is /en/.</p><p class="revised">One permanent redirect leads to the intended English page.</p></details>
+<details name="route"><summary><code>/</code><span class="original">Eligible</span><span class="revised">Eligible</span><svg><use href="#plus"/></svg></summary><p class="original">The home page returns 200 and stays in the sitemap.</p><p class="revised">The home page returns 200 and stays in the sitemap.</p></details>
+<details name="route"><summary><code>/draft/</code><span class="original">Excluded</span><span class="revised">Excluded</span><svg><use href="#plus"/></svg></summary><p class="original">The draft is intentionally excluded. Keep its noindex rule and leave it out of the sitemap.</p><p class="revised">The draft is intentionally excluded. Keep its noindex rule and leave it out of the sitemap.</p></details></div>
+   </div>
+   <div class="sr" id="announcement" role="status"></div>
+  </div>
+  <div id="traffic" class="panel" hidden>
+   <div class="panel-top"><div class="context"><svg><use href="#globe"/></svg>walk.example <span>Fictional query export</span></div>
+    <a class="link" href="https://github.com/ufodia/indexweft/tree/main/skills/indexweft/assets">Source files <svg><use href="#away"/></svg></a>
+   </div>
+   <div class="traffic-body">
+    <div><h3>More clicks in the CSV.<br>Fewer on the site.</h3>
+     <p>The two exported queries gained 10 clicks. Clicks outside those rows fell by 20, so the site lost 10 overall.</p>
+     <p>Match dates and filters before comparing. The counts alone can’t tell you why traffic fell.</p>
+    </div>
+    <figure>
+     <figcaption>Clicks in Search Console</figcaption>
+     <div class="legend"><span>Exported queries</span><span>Outside the export</span></div>
+     <div class="period">Before <b>100</b></div><div class="stack"><span>60</span><span>40</span></div>
+     <div class="period">After <b>90</b></div><div class="stack next"><span>70</span><span>20</span></div>
+    </figure>
+   </div>
+  </div>
+  <noscript><p>Enable JavaScript to switch views or <a class="link" href="https://github.com/ufodia/indexweft#try-a-release-review">read the comparison on GitHub.</a></p></noscript>
+ </section>
+ <section class="rule" id="method"><div class="wrap block">
+  <div class="eyebrow"><i></i>How it works</div>
+  <h2>From page intent to proof.</h2>
+  <div class="steps">
+   <article><span>01</span><h3>Set the intent</h3><p>Decide which pages should appear in search, which should redirect and which should stay out.</p><a class="link" href="https://github.com/ufodia/indexweft/blob/main/skills/indexweft/references/technical.md">Technical checks <svg><use href="#away"/></svg></a></article>
+   <article><span>02</span><h3>Compare the signals</h3><p>Check HTTP headers, rendered HTML, canonical URLs, language links and the sitemap for conflicting instructions.</p><a class="link" href="https://github.com/ufodia/indexweft/blob/main/skills/indexweft/references/search-data.md">Search data guide <svg><use href="#away"/></svg></a></article>
+   <article><span>03</span><h3>Verify the fix</h3><p>Repeat the same checks after a change. Missing observations stay open. Use Search Console to confirm Google’s index status.</p><a class="link" href="https://github.com/ufodia/indexweft/blob/main/skills/indexweft/references/release.md">Release checklist <svg><use href="#away"/></svg></a></article>
+  </div>
+ </div></section>
+ <section id="install" class="wrap block install">
+  <div><div class="eyebrow"><i></i>Installation</div><h2>Install IndexWeft.</h2>
+   <p>The audit and CSV tools run locally with Python 3.10 or later. No API key required.</p>
+   <a class="link" href="https://github.com/ufodia/indexweft#install-once-for-a-user">Manual installation <svg><use href="#away"/></svg></a>
+  </div>
+  <div class="installer">
+   <div class="choices" role="group" aria-label="Agent" data-control="agent"><button aria-pressed="true" data-agent="codex">Codex</button><button aria-pressed="false" data-agent="claude-code">Claude Code</button></div>
+   <p>With Node.js and npx installed, run this in a terminal. Review any existing copy before replacing it.</p>
+   <div class="command"><code id="cmd" tabindex="0">npx skills add ufodia/indexweft -s indexweft -g -a codex --copy</code><button aria-label="Copy command" id="copy"><svg><use href="#sheets"/></svg></button></div>
+   <div class="feedback" role="status"></div>
+   <p class="run">In a new session, try</p>
+   <blockquote><code id="invoke">$indexweft</code> Check my local build for pages that should be indexed but have a noindex rule.</blockquote>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="#top"><img src="/mark.svg" width="29" height="29" alt="">IndexWeft</a>
+ <a href="https://github.com/ufodia">Built by Ufodia</a>
+ <a href="https://github.com/ufodia/indexweft">GitHub <svg><use href="#away"/></svg></a>
+ <a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
